@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Modular forms, Introduction
-date: 2026-11-25 20:50:00 +0800
+date: 2026-11-30 20:00:00 +0800
 description: Modular forms, chapter 1, Sarah Zerbes
 tags: modular forms
 categories: math
@@ -300,7 +300,7 @@ tikzjax: true
       (\mathbb{Z}) \}\): they form a <b>tesselation</b> of \(\mathcal{H}\).
     </p>
     <figure style="margin: 1em 0; overflow-x: auto; text-align: center" aria-label="Fundamental domain D and tessellation of the upper half-plane by SL_2(Z)">
-      <script type="text/tikz" data-tex-packages='{ "amsmath": "", "amssymb": "" }'>
+      <script type="text/tikz">
         \begin{tikzpicture}[scale=3.2, >=stealth]
           \pgfmathsetmacro{\rhy}{sqrt(3)/2}
           \pgfmathsetmacro{\rys}{sqrt(3)/6}
