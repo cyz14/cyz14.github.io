@@ -1,0 +1,474 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Normalization | Yazheng's Notes </title> <meta name="author" content="Yazheng Chen"> <meta name="description" content="Algebraic Curves, Chapter 1.7-2"> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=d41d8cd98f00b204e9800998ecf8427e"> <link rel="canonical" href="https://cyz14.github.io/blog/2026/algebraic-curve-normalization/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Yazheng's Notes </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">cv </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">courses </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/teaching/">beginners</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/ot_course/">OT</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Normalization</h1> <p class="post-meta"> Created on December 09, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/riemann"> <i class="fa-solid fa-hashtag fa-sm"></i> Riemann</a>   ·   <a href="/blog/category/math"> <i class="fa-solid fa-tag fa-sm"></i> math</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <table class="title-block" style="margin-bottom: 2em"> <tr> <td> <table class="title-block" style="margin-top: 0.5em; margin-bottom: 0.5em"> <tr> <td><font style="font-size: 168.2%"><strong>Algebraic Curves</strong></font></td> </tr> </table> <div class="compact-block" style="margin-top: 1em; margin-bottom: 1em"> <table class="title-block"> <tr> <td> <p style="margin-top: 0.5em; margin-bottom: 0.5em"> </p> <div style="display: inline"> <span style="margin-left: 0pt"></span> </div> <table style="display: inline-table; vertical-align: middle"> <tbody><tr> <td style="text-align: center; padding-left: 0em; padding-right: 0em; padding-bottom: 0em; padding-top: 0em; width: 100%"><center> <p> <class style="font-variant: small-caps">by P. 格列菲斯</class> </p> </center></td> </tr></tbody> </table> </td> </tr> </table> </div> </td> </tr> </table> <h1 id="auto-1">1<span style="margin-left: 1em"></span>基本概念<span style="margin-left: 1em"></span> </h1> <h2 id="auto-2">7<span style="margin-left: 1em"></span>复流形<span style="margin-left: 1em"></span> </h2> <p style="margin-top: 1em"> <strong>定义 <class style="font-style: normal">7.1</class>. </strong><i>设 \(U \subset \mathbb{C}^n\) 是一个开集。复函数 \(f : U \rightarrow \mathbb{C}^n\) 称为是全纯的，如果对任意的</i> </p> <p> <i></i></p> <center> \(\displaystyle z_0 = (z_0^1, \ldots, z_0^n) \in U,\) </center> <p> <i>存在 \(\varepsilon &gt; 0\)，使得在多圆盘</i> </p> <p> <i></i></p> <center> \(\displaystyle P (z_0, \varepsilon) = \{ z = (z^1, \ldots, z^n ) | | z^i - z^i_0 | &lt; \varepsilon, i = 1, \ldots, n \} \subset U\) </center> <p> <i>之上都可以展开成收敛的\(n\)元幂级数</i> </p> <p> <i></i></p> <center> \(\displaystyle f (z) = \sum_{i_1, \ldots, i_n \geq 0} a_{i_1 \ldots i_n} (z^1 - z_0^1)^{i_1} \ldots (z^n - z_0^n)^{i_n} .\) </center> <p style="margin-bottom: 1em"> <i>在 \(U\) 上全纯的函数的集合记为 \(\mathcal{O} (U)\).</i> </p> <p style="margin-top: 1em"> <strong>定义 <class style="font-style: normal">7.2</class>. </strong><i>设 \(U \subset \mathbb{C}^n\)和 \(V \subset \mathbb{C}^m\) 分别是 \(\mathbb{C}^n\) 和 \(\mathbb{C}^m\) 中的开集。映射 \(f : U \rightarrow V\) 称为是全纯的，如果</i> </p> <p> <i></i></p> <center> \(\displaystyle f (z) = (f^1 (z), \ldots, f^m (z))\) </center> <p style="margin-bottom: 1em"> <i>的每一个分量都是全纯函数。映射 \(f : U \rightarrow V\) 称为是双全纯的，如果 \(m = n\), \(f\) 是单、满全纯映射，并且 \(f^{- 1} : V \rightarrow U\) 也是全纯的。</i> </p> <p style="margin-top: 1em"> <strong>定义 <class style="font-style: normal">7.3</class>. </strong><i>一个复流形\(X\)是一个连通的Hausdorff空间，连同它的一个开覆盖 \(\{ U_{\alpha} \}\) 和一族映射</i> </p> <p> <i></i></p> <center> \(\displaystyle z_{\alpha} : U_{\alpha} \rightarrow \mathbb{C}^n, \forall \alpha\) </center> <p> <i>满足以下条件</i> </p> <div style="margin-bottom: 1em"> <i><ol> <li> <p> \(z_{\alpha}\) 是从 \(U_{\alpha}\) 到 \(\mathbb{C}^n\) 的一个开集的同胚； </p> </li> <li> <p> 只要 \(U_{\alpha} \cap U_{\beta} \neq \varnothing\)，那么 </p> <center> \(\displaystyle z_{\beta} \circ z_{\alpha}^{- 1} : z_{\alpha} (U_{\alpha} \cap U_{\beta}) \rightarrow z_{\beta} (U_{\alpha} \cap U_{\beta})\) </center> <p> 就是双全纯的。这时 \((U_{\alpha}, z_{\alpha})\)称为局部全纯坐标，\(\{ (U_{\alpha}, z_{\alpha}) \}\)称为全纯坐标覆盖。 </p> </li> </ol></i> </div> <p style="margin-top: 1em"> <strong>定义 <class style="font-style: normal">7.4</class>. </strong><i>\(X, Y\)是两个复流形, \(\{ (U_{\alpha}, z_{\alpha}) \}\)和 \(\{ (V_i, w_i) \}\)分别是它们的全纯坐标覆盖。一个连续映射</i> </p> <p> <i></i></p> <center> \(\displaystyle f : X \rightarrow Y\) </center> <p> <i>称为是全纯的，如果它的局部坐标表示</i> </p> <p> <i></i></p> <center> \(\displaystyle w_i \circ f \circ z_{\alpha}^{- 1}\) </center> <p style="margin-bottom: 1em"> <i>都是全纯的。</i> </p> <p> 如果 \(f\) 是单、满全纯映射并且逆映射 \(f^{- 1}\) 也是全纯的，则称 \(f\) 为双全纯映射。如果\(X\)和 \(Y\)之间存在双全纯映射，则称\(X\)和\(Y\)是同构的复流形。\(X\)到自身的双全纯映射称为是\(X\)的自同构。\(X\)的自同构的集合记为 \(\operatorname{Aut} (X)\)，它对于复合运算成为一个群，称为是\(X\)的自同构群。 </p> <p style="margin-top: 1em; margin-bottom: 1em"> <strong>例. </strong>Riemann面都是复流形(n=1的情形)。 </p> <p style="margin-top: 1em"> <strong>例. </strong>设 \(C_1, \ldots, C_n\)是Riemann面，则 </p> <center> \(\displaystyle C_1 \times C_2 \times \cdots \times C_n\) </center> <p style="margin-bottom: 1em"> 是复流形。 </p> <p style="margin-top: 1em"> <strong>例. </strong>设 \(w_1, \ldots, w_{2 n}\)是 \(2 n\)个实线性无关的复向量。 </p> <center> \(\displaystyle \Lambda = \{ m_1 w_1 + \cdots + m_{2 n} w_{2 n} |m_i \in \mathbb{Z}^n, i = 1, \ldots, 2 n \}\) </center> <p> 称为是\(\mathbb{C}^n\)中的一个格。容易看出商空间 </p> <center> \(\displaystyle \mathbb{C}^n / \Lambda\) </center> <p style="margin-bottom: 1em"> 是一个复流形。 </p> <p style="margin-top: 1em"> <strong>例. </strong>在\(\mathbb{C}^{n + 1} \backslash \{ O \}\)中定义一个关系"\(\sim\)": </p> <center> \(\displaystyle \begin{array}{rl} (\xi^0, \ldots, \xi^n) \sim (\eta^0, \ldots, \eta^n) &amp; :\\ \Leftrightarrow &amp; 存在 \lambda \in \mathbb{C}, \lambda \neq 0, 使得\\ &amp; \xi^j = \lambda \eta^j \quad (j = 0, \ldots, n) \end{array}\) </center> <p style="margin-bottom: 1em"> 容易验证，这是等价关系。按这等价关系，把 \(\mathbb{C}^{n + 1} \backslash \{ O \}\)分成等价类。 \((\xi^0, \ldots, \xi^n)\)所在的等价类记为\([\xi^0, \ldots, \xi^n]\)，得到的商空间记为 \(P^n \mathbb{C}\)，称为是\(n\)维射影空间。射影空间 \(P^n \mathbb{C}\)是一个复流形。 </p> <p> 特别地，\(n = 1\)时，复射影直线\(P^1 \mathbb{C}\)与扩充的复平面以及Riemann球面\(S\)都是同构的，它们可以看作同一对象。\(n = 2\)时，\(P^2 \mathbb{C}\)是复射影平面。我们讨论的主要对象，就是\(P^2 \mathbb{C}\)上的代数曲线。 </p> <p> \(P^2 \mathbb{C}\)的实维数大于3，所以无法在正常的Euclid空间\(\mathbb{R}^3\)中作出几何表示。通常采用一些办法给出示意性的表示，主要的想法是用实射影平面\(P^2 \mathbb{R}\)作为\(P^2 \mathbb{C}\)的示意。\(P^2 \mathbb{R}\)可以视为二维球面\(S^2\)迭合对径点而成的，\(P^2 \mathbb{R}\)上的曲线可以视为\(S^2\)上关于球心对称的曲线。另一方法，是沿适当的大圆把表示\(P^2 \mathbb{R}\)的\(S^2\)剖开摊成平面，而把\(S^2\)在第一卦限内的部分画成平面\(\mathbb{R}^2\)上的一个三角形。或者说选择\(\mathbb{R}^2\)上仿射独立的三个点\(a_0, a_1, a_2\)，过它们作一个三角形，以重心坐标为 </p> <center> \(\displaystyle \frac{\xi^0}{\xi^0 + \xi^1 + \xi^2}, \frac{\xi^1}{\xi^0 + \xi^1 + \xi^2}, \frac{\xi^2}{\xi^0 + \xi^1 + \xi^2}\) </center> <p> 的点表示\(P^2 \mathbb{C}\)上的点\([\xi^0, \xi^1, \xi^2]\)（这相当于将表示\(P^2 \mathbb{C}\)的\(S^2\)沿大圆\(\xi^0 + \xi^1 + \xi^2 = 0\)剖开，然后摊成平面）。 </p> <p style="margin-top: 1em"> <strong>定义 <class style="font-style: normal">7.5</class>. </strong><i>可逆线性映射(用矩阵表示)</i> </p> <p> <i></i></p> <center> \(\displaystyle T : \mathbb{C}^{n + 1} \rightarrow \mathbb{C}^{n + 1}\) </center> <p> <i>诱导出\(P^n \mathbb{C}\)到\(P^n \mathbb{C}\)的一个可逆映射（仍记为\(T\)）</i> </p> <p> <i></i></p> <center> \(\displaystyle T : P^n \mathbb{C} \rightarrow P^n \mathbb{C}\) </center> <p style="margin-bottom: 1em"> <i>显然，\(T \in \operatorname{Aut} (P^n \mathbb{C})\)，称为线性自同构。\(P^n \mathbb{C}\)的线性自同构的集合，是\(\operatorname{Aut} (P^n \mathbb{C})\)的一个子群。</i> </p> <p style="margin-top: 1em"> <strong>例. </strong> </p> <p style="margin-bottom: 1em"> </p> <center> \(\displaystyle \operatorname{Aut} (P^1 \mathbb{C}) = \left\{ z \mapsto \frac{a z + b}{c z + d}, a d - b c \neq 0 \right\} .\) </center> <h2 id="auto-3">8<span style="margin-left: 1em"></span>代数簇<span style="margin-left: 1em"></span> </h2> <h2 id="auto-4">9<span style="margin-left: 1em"></span>光滑点、切空间、隐函数定理<span style="margin-left: 1em"></span> </h2> <h2 id="auto-5">10<span style="margin-left: 1em"></span>紧Riemann面到复射影空间的全纯映射<span style="margin-left: 1em"></span> </h2> <p> 略。 </p> <h1 id="auto-6">2<span style="margin-left: 1em"></span>正则化定理及其应用<span style="margin-left: 1em"></span> </h1> <p> 因为书里内容太多，所以偷懒问一下ai这本书写这部分的动机。 </p> <p> 数学书可以从开头和结论往中间看。看开头介绍，看结论，然后再看前面铺垫这么多是为了什么。这一章以两个公式结尾，在做的就是奇点怎么处理，之前我知道，Riemann曲面作为定义域可以把某些多值函数变成单值函数，开头说正则化是给不可约代数曲线一个全纯的参数表示，其定义域是适当的紧Riemann面。所以自然会有这样的问题。 </p> <p> 我：代数曲线一书中，正则化的目标是把代数曲线的奇点消去(desingularization)，得到一个Riemann曲面到射影平面的映射吗？然后可以得到Riemann-Hurwitz和亏格公式？ </p> <p> DeepSeek web: </p> <p> 你的理解基本正确，但需要稍作澄清。正则化的核心目标确实是<b>消去奇点</b>，但它得到的并非一个简单的“Riemann曲面到射影平面的映射”，而是一个<b>紧Riemann曲面（即光滑化的曲线）以及一个从该曲面到射影平面（或射影空间）的全纯映射</b>，且这个映射的像就是原来的奇点曲线。基于这个正则化过程，确实可以推导出Riemann-Hurwitz公式和亏格公式。 </p> <h3>正则化的目标：消去奇点</h3> <p> 对于射影平面 \(\mathbb{P}^2\) 中的一条不可约代数曲线 \(C\)，如果它带有奇点（如尖点或结点），正则化（也称<b>正规化</b>）的目的就是构造一个新的、没有奇点的紧Riemann曲面 \(C^{\ast}\)，并建立一个从 \(C^{\ast}\) 到原曲线 \(C\) 的映射，该映射在奇点之外是一一对应的。 </p> <p> 这个构造过程，本质上是在奇点处将曲线不同的分支“分开”，从而得到一个光滑的模型。 </p> <h3>正则化的结果：到射影平面的全纯映射</h3> <p> 正则化的结果通常表述为以下定理： </p> <p> 设 \(C \subset \mathbb{P}^2\) 是一条不可约代数曲线，那么存在一个紧Riemann曲面 \(M\) 和一个全纯映射 \(\sigma : M \to \mathbb{P}^2\)，满足： 1. 像为原曲线：\(\sigma (M) = C\)。 2. 在奇点外是双射：\(\sigma\) 在 \(M \setminus \sigma^{- 1} (\text{Sing} (C))\) 到 \(C \setminus \text{Sing} (C)\) 的映射是一一对应的（即双射）。 </p> <p> 这个Riemann曲面 \(M\)（也常记作 \(C^{\ast}\) 或 \(\tilde{C}\)）就被称为曲线 \(C\) 的正规化。因此，你得到的不是一个简单的映射，而是一个“光滑化的曲线+到原空间的嵌入映射”的组合。 </p> <h3>Riemann-Hurwitz公式与亏格公式</h3> <p> 正则化之所以重要，是因为它使得我们能够对原来带有奇点的曲线使用强大的Riemann曲面工具。Riemann-Hurwitz公式正是其中关键的一环。 </p> <p> 对于紧Riemann曲面之间的一个非常值全纯映射 \(f : S \to T\)，其公式为： </p> <center> \(\displaystyle 2 g (S) - 2 = (\deg f) (2 g (T) - 2) + \deg R_f\) </center> <p> 其中 \(g (S)\) 和 \(g (T)\) 分别是曲面 \(S\) 和 \(T\) 的亏格，\(\deg f\) 是映射的度数，\(R_f\) 是分歧除子，其度数为 \(\sum_{p \in S} (e_p - 1)\)，\(e_p\) 是映射在点 \(p\) 的分歧指数。 </p> <p> 在代数曲线的语境下，这个公式被用来计算曲线的几何亏格。一种标准手法是构造一个复合映射： </p> <center> \(\displaystyle S \xrightarrow{\phi} C \xrightarrow{\pi} \mathbb{P}^1\) </center> <p> 这里，\(\phi\) 是曲线 \(C\) 的消解映射（即正则化映射），而 \(\pi\) 是一个从射影平面中的点 \(z\)（\(z \not\in C\)）出发的中心投影。这样，\(f = \pi \circ \phi\) 就成为了一个从光滑曲线 \(S\) 到射影直线 \(\mathbb{P}^1\)（亏格为0）的分歧覆盖。 </p> <p> 将 \(g (\mathbb{P}^1) = 0\) 代入Riemann-Hurwitz公式，即可解出光滑曲线 \(S\) 的亏格： </p> <center> \(\displaystyle g (S) = \frac{1}{2} \deg R_f - \deg f + 1\) </center> <p> 这里的 \(g (S)\) 正是原奇点曲线 \(C\) 的几何亏格（定义为它的正规化的亏格）。公式中的 \(\deg f\) 和 \(\deg R_f\) 则可以通过曲线 \(C\) 的方程和投影的几何性质计算得出。 </p> <p> 对于光滑的平面曲线，还有一个更直接的亏格公式（Plücker公式）： </p> <center> \(\displaystyle g = \frac{(d - 1) (d - 2)}{2}\) </center> <p> 其中 \(d\) 是曲线的次数。而对于带有奇点的曲线，其几何亏格会低于这个值，因为每个奇点都会“消耗”掉一部分亏格，Riemann-Hurwitz公式正是精确量化这一过程的工具。 </p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Yazheng Chen. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "cv",
+          description: "This is a description.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "dropdown-beginners",
+              title: "beginners",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/teaching/";
+              },
+            },{id: "dropdown-ot",
+              title: "OT",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/ot_course/";
+              },
+            },{id: "post-normalization",
+        
+          title: "Normalization",
+        
+        description: "Algebraic Curves, Chapter 1.7-2",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/algebraic-curve-normalization/";
+          
+        },
+      },{id: "post-hyperbolic-spaces",
+        
+          title: "Hyperbolic spaces",
+        
+        description: "Bruno Martelli, An Introduction to Geometric Topology, Chapter 2.1",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/hyperbolic-space-models/";
+          
+        },
+      },{id: "post-modular-forms-introduction",
+        
+          title: "Modular forms, Introduction",
+        
+        description: "Modular forms, chapter 1, Sarah Zerbes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/modular-forms-valence-formula/";
+          
+        },
+      },{id: "post-algebraic-curves-basic-concepts",
+        
+          title: "Algebraic Curves Basic Concepts",
+        
+        description: "Algebraic Curves, Griffith",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/algebraic-curve-concepts/";
+          
+        },
+      },{id: "post-hessian",
+        
+          title: "Hessian",
+        
+        description: "Lectures of Differential Geometry, chapter 1",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/manifold-Hessian/";
+          
+        },
+      },{id: "post-curvature-and-differential-forms",
+        
+          title: "Curvature and Differential Forms",
+        
+        description: "chapter 2 of Differential Geometry, Connection, Curvature and Characteristic Classes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/curvature-and-differential-forms/";
+          
+        },
+      },{id: "post-curvature-and-vector-fields",
+        
+          title: "Curvature and Vector Fields",
+        
+        description: "chapter 1 of Differential Geometry, Connection, Curvature and Characteristic Classes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/curvature-and-vector-fields/";
+          
+        },
+      },{id: "post-the-founding-fathers-of-optimal-transport-cédric-villani",
+        
+          title: "The founding fathers of optimal transport, Cédric Villani",
+        
+        description: "part of chapter 3 of Optimal Transport, Old and New",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/fathers-of-OT/";
+          
+        },
+      },{id: "post-three-example-of-coupling-techniques-cédric-villani",
+        
+          title: "Three example of coupling techniques, Cédric Villani",
+        
+        description: "part of chapter 2 of Optimal Transport, Old and New",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/coupling-and-langevin-convergence/";
+          
+        },
+      },{id: "post-the-monge-ampère-equation-connor-mooney",
+        
+          title: "The Monge-Ampère Equation, Connor Mooney",
+        
+        description: "this paper",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/survey-Monge-Ampere-equation-Connor/";
+          
+        },
+      },{id: "post-chap-2-the-theory-of-pfaffian-forms-cartan",
+        
+          title: "Chap 2 The Theory of Pfaffian Forms, Cartan",
+        
+        description: "note of this chapter",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/Pfaffian-Forms/";
+          
+        },
+      },{id: "post-on-the-monge-mass-transfer-problem-trudinger-amp-xu-jia-wang",
+        
+          title: "On the Monge mass transfer problem, Trudinger & Xu-Jia Wang",
+        
+        description: "note of this paper",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/On-the-Monge-mass-transfer-problem/";
+          
+        },
+      },{id: "post-differential-forms",
+        
+          title: "Differential Forms",
+        
+        description: "notes of Chap 5 of The Introduction to Manifolds, Loring W. Tu",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/differential-forms/";
+          
+        },
+      },{id: "post-notes-of-lie-group-and-lie-algebra",
+        
+          title: "notes of Lie Group and Lie Algebra",
+        
+        description: "notes of Chap 4 of The Introduction to Manifolds, Loring W. Tu",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/Lie-group-Lie-algebra/";
+          
+        },
+      },{id: "post-the-rank-of-a-smooth-map-and-the-tangent-bundle",
+        
+          title: "The Rank of a Smooth Map and The Tangent Bundle",
+        
+        description: "notes of Chap 3 of The Introduction to Manifolds, Loring W. Tu",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/tangent-bundle/";
+          
+        },
+      },{id: "post-the-tangent-space-submanifolds-categories-and-functors",
+        
+          title: "The Tangent Space, Submanifolds, Categories and Functors",
+        
+        description: "notes of Chap 3 of The Introduction to Manifolds, Loring W. Tu",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/the-tangent-space/";
+          
+        },
+      },{id: "post-manifolds-smooth-maps-on-a-manifold-and-quotients",
+        
+          title: "Manifolds, Smooth Maps on a Manifold and Quotients",
+        
+        description: "notes of The Introduction to Manifolds, Loring W. Tu",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/manifolds/";
+          
+        },
+      },{id: "post-minkowski-type-theorems-and-least-squares-partitioning-aurenhammer-hoffmann-and-aronov",
+        
+          title: "Minkowski-Type Theorems and Least-Squares Partitioning, Aurenhammer, Hoffmann and Aronov",
+        
+        description: "notes of this paper",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/Minkowski-type-thm-and-least-squares-partitioning/";
+          
+        },
+      },{id: "post-moving-frames",
+        
+          title: "Moving Frames",
+        
+        description: "notes of Riemannian Geometry in an Orthonormal Frame",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/moving-frames/";
+          
+        },
+      },{id: "post-differential-forms-symmetrizing-and-alternating-operators",
+        
+          title: "Differential Forms, Symmetrizing and Alternating Operators",
+        
+        description: "notes of Chap 1 of The Introduction to Manifolds, Loring W. Tu",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/differential-forms-Rn/";
+          
+        },
+      },{id: "post-the-deleted-product-of-wen-tsun-wu-and-chern-class",
+        
+          title: "The Deleted Product of Wen-Tsun Wu and Chern class",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/Wen-Tsun-Wu-and-Chern/";
+          
+        },
+      },{id: "post-polar-factorization-and-monotone-rearrangement-of-vector-valued-functions-yann-brenier",
+        
+          title: "Polar Factorization and Monotone Rearrangement of Vector-Valued Functions, Yann Brenier",
+        
+        description: "notes of this famous paper",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/Brenier91/";
+          
+        },
+      },{id: "post-introduction-of-alexandrov-39-s-convex-polyhedra",
+        
+          title: "Introduction of Alexandrov's Convex Polyhedra",
+        
+        description: "note of this book",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/Convex-Polyhedra-Alexandrov/";
+          
+        },
+      },{id: "post-on-the-regularity-of-the-monge-ampere-equation-shiu-yuen-cheng-and-shing-tung-yau",
+        
+          title: "On the Regularity of the Monge-Ampere Equation, Shiu-Yuen Cheng and Shing-Tung Yau",
+        
+        description: "note of this paper",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/On-the-regularity-of-the-Monge-Ampere-equation/";
+          
+        },
+      },{id: "post-a-visual-introduction-to-riemannian-curvatures-and-some-discrete-generalizations",
+        
+          title: "A visual introduction to Riemannian curvatures and some discrete generalizations",
+        
+        description: "note of this paper",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/Yann-Ollivier-visual-intro-to-Riemannian-curvatures/";
+          
+        },
+      },{id: "post-some-sentences-from-the-book",
+        
+          title: "some sentences from the book",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/daily-whisper/";
+          
+        },
+      },{id: "post-made-my-day",
+        
+          title: "made my day",
+        
+        description: "At lunch, Gu said I should learn math.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/teacher-said-I-should-learn-math/";
+          
+        },
+      },{id: "post-review-of-2025",
+        
+          title: "review of 2025",
+        
+        description: "simple review",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/review-of-2025/";
+          
+        },
+      },{id: "post-how-gauss-predicted-ceres-orbit-part-2",
+        
+          title: "how-gauss-predicted-Ceres-orbit-part-2",
+        
+        description: "a translation of Bachelor Thesis of Daniel Bed’at\check{s}, Gauss’ calculation of Ceres’ orbit",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/how-gauss-predicted-Ceres-orbit-part-2/";
+          
+        },
+      },{id: "post-how-gauss-predicted-ceres-orbit-part-1",
+        
+          title: "how-gauss-predicted-Ceres-orbit-part-1",
+        
+        description: "a translation of Bachelor Thesis of Daniel Bed’at\check{s}, Gauss’ calculation of Ceres’ orbit",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/how-gauss-predicted-Ceres-orbit-part-1/";
+          
+        },
+      },{id: "news-a-simple-inline-announcement",
+          title: 'A simple inline announcement.',
+          description: "",
+          section: "News",},{id: "news-a-long-announcement-with-details",
+          title: 'A long announcement with details',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_2/";
+            },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
+          title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "teachings-data-science-fundamentals",
+          title: 'Data Science Fundamentals',
+          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/data-science-fundamentals/";
+            },},{id: "teachings-introduction-to-machine-learning",
+          title: 'Introduction to Machine Learning',
+          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/introduction-to-machine-learning/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/example_pdf.pdf", "_blank");
+        },
+      },{
+        id: 'social-inspire',
+        title: 'Inspire HEP',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://inspirehep.net/authors/1010907", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+        id: 'social-custom_social',
+        title: 'Custom_social',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://cyz14.github.io/", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
